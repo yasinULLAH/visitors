@@ -1,15 +1,14 @@
 <!DOCTYPE html>
 
 <html dir="rtl" lang="ur">
-
 <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <meta content="Yasin Ullah, Pakistan" name="author" />
-    <meta content="دارالایمان کربوغہ شریف - دینی مدرسہ زائرین کا انتظام" name="description" />
-    <meta content="مدرسہ, زائرین, انتظام, دارالایمان, کربوغہ شریف, رپورٹس, تجزیات" name="keywords" />
-    <title>دارالایمان کربوغہ شریف - زائرین کا انتظام</title>
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Yasin Ullah, Pakistan" name="author"/>
+<meta content="دارالایمان کربوغہ شریف - دینی مدرسہ زائرین کا انتظام" name="description"/>
+<meta content="مدرسہ, زائرین, انتظام, دارالایمان, کربوغہ شریف, رپورٹس, تجزیات" name="keywords"/>
+<title>دارالایمان کربوغہ شریف - زائرین کا انتظام</title>
+<style>
         * {
             margin: 0;
             padding: 0;
@@ -668,513 +667,504 @@
             margin-bottom: 15px;
         }
     </style>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link href="manifest.json" rel="manifest" />
-    <link href="favicon.ico" rel="icon" type="image/x-icon" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="manifest.json" rel="manifest"/>
+<link href="favicon.ico" rel="icon" type="image/x-icon"/>
 </head>
-
 <body>
-    <div class="container">
-        <header class="header">
-            <button class="dark-toggle" onclick="toggleDarkMode()">🌙 ڈارک موڈ</button>
-            <h1>دارالایمان کربوغہ شریف</h1>
-            <p>زائرین کا انتظام</p>
-        </header>
-        <nav class="nav-tabs">
-            <button class="nav-tab active" data-tab="dashboard">ڈیش بورڈ</button>
-            <button class="nav-tab" data-tab="visitors">زائرین کی فہرست</button>
-            <button class="nav-tab" data-tab="add-visitor">نیا زائر</button>
-            <button class="nav-tab" data-tab="reports">رپورٹس</button>
-            <button class="nav-tab" data-tab="analytics">تجزیات</button>
-            <button class="nav-tab" data-tab="settings">سیٹنگز</button>
-        </nav>
-        <div class="tab-content active" id="dashboard">
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <h3 id="total-visitors">0</h3>
-                    <p>کل زائرین</p>
-                </div>
-                <div class="stat-card">
-                    <h3 id="total-attendees">0</h3>
-                    <p>کل حاضری</p>
-                </div>
-                <div class="stat-card">
-                    <h3 id="today-visitors">0</h3>
-                    <p>آج کے زائرین</p>
-                </div>
-                <div class="stat-card">
-                    <h3 id="present-visitors">0</h3>
-                    <p>موجودہ زائرین</p>
-                </div>
-                <div class="stat-card">
-                    <h3 id="present-attendees">0</h3>
-                    <p>موجودہ حاضری</p>
-                </div>
-                <div class="stat-card">
-                    <h3 id="total-groups">0</h3>
-                    <p>کل گروپس</p>
-                </div>
-                <div class="stat-card">
-                    <h3 id="average-stay">0</h3>
-                    <p>اوسط قیام (دن)</p>
-                </div>
-                <div class="stat-card">
-                    <h3 id="monthly-growth">0%</h3>
-                    <p>ماہانہ اضافہ</p>
-                </div>
-            </div>
-            <div class="reports-section">
-                <h3>حالیہ زائرین</h3>
-                <div id="recent-visitors"></div>
-                <button class="btn" onclick="showTab('visitors')">تمام زائرین دیکھیں</button>
-            </div>
-        </div>
-        <div class="tab-content" id="visitors">
-            <div class="search-box">
-                <input class="search-input" id="global-search" oninput="globalSearch()"
-                    placeholder="نام، فون، پتہ، یا مقصد سے تلاش کریں..." type="text" />
-                <button class="filter-toggle" onclick="toggleAdvancedFilters()">تفصیلی فلٹرز</button>
-            </div>
-            <div class="filters advanced-filters" id="advanced-filters">
-                <div class="filter-grid">
-                    <div class="form-group">
-                        <label>تاریخ سے</label>
-                        <input id="filter-date-from" onchange="filterVisitors()" type="date" />
-                    </div>
-                    <div class="form-group">
-                        <label>تاریخ تک</label>
-                        <input id="filter-date-to" onchange="filterVisitors()" type="date" />
-                    </div>
-                    <div class="form-group">
-                        <label>قسم</label>
-                        <select id="filter-type" onchange="filterVisitors()">
-                            <option value="">تمام</option>
-                            <option value="فرد">فرد</option>
-                            <option value="گروپ">گروپ</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>موجودگی</label>
-                        <select id="filter-status" onchange="filterVisitors()">
-                            <option value="">تمام</option>
-                            <option value="present">موجود</option>
-                            <option value="absent">غیر موجود</option>
-                            <option value="overstay">حد سے زیادہ قیام</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>شہر</label>
-                        <select id="filter-city" onchange="filterVisitors()">
-                            <option value="">تمام شہر</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>مقصد</label>
-                        <select id="filter-purpose" onchange="filterVisitors()">
-                            <option value="">تمام مقاصد</option>
-                        </select>
-                    </div>
-                </div>
-                <div style="margin-top: 15px;">
-                    <button class="btn btn-warning" onclick="clearAllFilters()">فلٹرز صاف کریں</button>
-                    <button class="btn btn-info" onclick="exportFiltered()">فلٹرڈ ڈیٹا ایکسپورٹ</button>
-                </div>
-            </div>
-            <div class="bulk-actions" id="bulk-actions">
-                <button class="btn btn-danger" onclick="bulkDelete()">منتخب کردہ حذف کریں</button>
-                <button class="btn btn-info" onclick="bulkExport()">منتخب کردہ ایکسپورٹ</button>
-                <button class="btn btn-warning" onclick="clearSelection()">انتخاب صاف کریں</button>
-            </div>
-            <div id="visitors-list"></div>
-            <div class="pagination" id="pagination"></div>
-        </div>
-        <div class="tab-content" id="add-visitor">
-            <h3>نیا زائر شامل کریں</h3>
-            <form id="visitor-form">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label>نام *</label>
-                        <input id="visitor-name" required="" type="text" />
-                    </div>
-                    <div class="form-group">
-                        <label>فون نمبر</label>
-                        <input id="visitor-phone" type="tel" />
-                    </div>
-                    <div class="form-group autocomplete-container">
-                        <label>پتہ</label>
-                        <textarea id="visitor-address" oninput="handleAddressAutocomplete(this.value)"
-                            rows="3"></textarea>
-                        <div class="autocomplete-suggestions" id="address-suggestions"></div>
-                    </div>
-                    <div class="form-group">
-                        <label>تاریخ آمد *</label>
-                        <input id="arrival-date" onchange="updateDepartureDate()" required="" type="date" />
-                    </div>
-                    <div class="form-group">
-                        <label>آمد کا وقت</label>
-                        <input id="arrival-time" type="time" />
-                    </div>
-                    <div class="form-group">
-                        <label>تاریخ روانگی</label>
-                        <input id="departure-date" onchange="updateStayDuration()" type="date" />
-                    </div>
-                    <div class="form-group">
-                        <label>قیام کے دن</label>
-                        <input id="stay-duration" min="0" oninput="updateDepartureDate()" placeholder="مثلاً 5"
-                            type="number" />
-                    </div>
-                    <div class="form-group">
-                        <label>قسم *</label>
-                        <select id="visitor-type" onchange="toggleGroupCount()" required="">
-                            <option value="">منتخب کریں</option>
-                            <option value="فرد">فرد</option>
-                            <option value="گروپ">گروپ</option>
-                        </select>
-                    </div>
-                    <div class="form-group" id="group-count-section" style="display: none;">
-                        <label>افراد کی تعداد *</label>
-                        <input id="group-count" max="1000" min="1" type="number" />
-                    </div>
-                    <div class="form-group">
-                        <label>مقصد</label>
-                        <select id="visit-purpose-select" onchange="handlePurposeSelect()">
-                            <option value="">منتخب کریں یا نیا لکھیں</option>
-                            <option value="مذہبی تعلیم">مذہبی تعلیم</option>
-                            <option value="زیارت">زیارت</option>
-                            <option value="دعا اور تلاوت">دعا اور تلاوت</option>
-                            <option value="مذہبی اجتماع">مذہبی اجتماع</option>
-                            <option value="عرس شریف">عرس شریف</option>
-                            <option value="custom">نیا مقصد</option>
-                        </select>
-                        <textarea id="visit-purpose" placeholder="اپنا مقصد لکھیں" rows="2"
-                            style="margin-top: 10px; display: none;"></textarea>
-                    </div>
-                    <div class="form-group">
-                        <label>گروپ ٹیگ</label>
-                        <input id="group-tag" placeholder="اختیاری - گروپ کا نام یا ٹیگ" type="text" />
-                    </div>
-                    <div class="form-group">
-                        <label>ذمہ دار شخص</label>
-                        <input id="responsible-person" placeholder="گروپ کے ذمہ دار کا نام" type="text" />
-                    </div>
-                    <div class="form-group">
-                        <label>خصوصی نوٹس</label>
-                        <textarea id="special-notes" placeholder="کوئی خصوصی ہدایات یا نوٹس" rows="2"></textarea>
-                    </div>
-                </div>
-                <button class="btn" type="submit">زائر شامل کریں</button>
-                <button class="btn btn-warning" onclick="resetForm()" type="button">صاف کریں</button>
-                <button class="btn btn-info" onclick="quickAddGroup()" type="button">فوری گروپ اندراج</button>
-            </form>
-        </div>
-        <div class="tab-content" id="reports">
-            <div class="reports-section">
-                <h3>رپورٹ فلٹرز</h3>
-                <div class="report-filters">
-                    <div class="form-group">
-                        <label>تاریخ سے</label>
-                        <input id="report-date-from" onchange="generateReports()" type="date" />
-                    </div>
-                    <div class="form-group">
-                        <label>تاریخ تک</label>
-                        <input id="report-date-to" onchange="generateReports()" type="date" />
-                    </div>
-                    <div class="form-group">
-                        <label>رپورٹ کی قسم</label>
-                        <select id="report-type" onchange="generateReports()">
-                            <option value="all">تمام ڈیٹا</option>
-                            <option value="daily-arrivals">یومیہ آمد</option>
-                            <option value="daily-departures">یومیہ روانگی</option>
-                            <option value="currently-present">موجودہ حاضری</option>
-                            <option value="upcoming-activity">آئندہ 7 دن</option>
-                            <option value="special-needs">خصوصی ضروریات</option>
-                            <option value="overstay">حد سے زیادہ قیام</option>
-                            <option value="period-summary">مدت کا خلاصہ</option>
-                            <option value="purpose-breakdown">مقصد کے لحاظ سے تقسیم</option>
-                            <option value="geographic-breakdown">جغرافیائی تقسیم</option>
-                            <option value="custom">حسب ضرورت</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>گروپ بذریعہ</label>
-                        <select id="group-by" onchange="generateReports()">
-                            <option value="none">کوئی گروپنگ نہیں</option>
-                            <option value="city">شہر کے حساب سے</option>
-                            <option value="purpose">مقصد کے حساب سے</option>
-                            <option value="type">قسم کے حساب سے</option>
-                            <option value="month">ماہ کے حساب سے</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="export-buttons">
-                    <button class="btn btn-warning" onclick="clearReportFilters()">فلٹرز صاف کریں</button>
-                    <button class="btn btn-success" onclick="exportToExcel('current_report')">رپورٹ Excel</button>
-                    <button class="btn btn-info" onclick="generatePDFReport()">PDF رپورٹ</button>
-                    <button class="btn btn-warning" onclick="printReport()">پرنٹ کریں</button>
-                </div>
-            </div>
-            <div id="reports-container"></div>
-            <div class="pagination" id="report-pagination"></div>
-        </div>
-        <div class="tab-content" id="analytics">
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <h3 id="analytics-peak-day">--</h3>
-                    <p>سب سے زیادہ آنے والا دن</p>
-                </div>
-                <div class="stat-card">
-                    <h3 id="analytics-avg-group-size">--</h3>
-                    <p>اوسط گروپ سائز</p>
-                </div>
-                <div class="stat-card">
-                    <h3 id="analytics-return-visitors">--</h3>
-                    <p>دوبارہ آنے والے</p>
-                </div>
-                <div class="stat-card">
-                    <h3 id="analytics-popular-purpose">--</h3>
-                    <p>مشہور ترین مقصد</p>
-                </div>
-            </div>
-            <div class="filters"
-                style="padding: 20px; background-color: var(--bg-color); border-radius: 12px; margin-bottom: 25px;">
-                <div class="filter-grid">
-                    <div class="form-group">
-                        <label>تاریخ سے</label>
-                        <input id="analytics-date-from" onchange="loadAnalytics()" type="date" />
-                    </div>
-                    <div class="form-group">
-                        <label>تاریخ تک</label>
-                        <input id="analytics-date-to" onchange="loadAnalytics()" type="date" />
-                    </div>
-                    <div class="form-group">
-                        <label>زائر کی قسم</label>
-                        <select id="analytics-type-filter" onchange="loadAnalytics()">
-                            <option value="all">تمام</option>
-                            <option value="فرد">فرد</option>
-                            <option value="گروپ">گروپ</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>پہلی مدت سے (موازنہ)</label>
-                        <input id="compare-from1" onchange="loadAnalytics()" type="date" />
-                    </div>
-                    <div class="form-group">
-                        <label>پہلی مدت تک (موازنہ)</label>
-                        <input id="compare-to1" onchange="loadAnalytics()" type="date" />
-                    </div>
-                    <div class="form-group">
-                        <label>دوسری مدت سے (موازنہ)</label>
-                        <input id="compare-from2" onchange="loadAnalytics()" type="date" />
-                    </div>
-                    <div class="form-group">
-                        <label>دوسری مدت تک (موازنہ)</label>
-                        <input id="compare-to2" onchange="loadAnalytics()" type="date" />
-                    </div>
-                    <div class="form-group">
-                        <label>گروپ ٹیگز (موازنہ)</label>
-                        <select id="group-tag-compare" multiple="" onchange="loadAnalytics()">
-                        </select>
-                    </div>
-                    <div class="form-group" style="align-items: flex-end;">
-                        <button class="btn btn-warning" onclick="resetAnalyticsFilters()">فلٹرز صاف کریں</button>
-                    </div>
-                </div>
-            </div>
-            <div class="reports-section">
-                <h3>تجزیات کے چارٹس</h3>
-                <div id="analytics-charts">
-                    <div class="charts-grid">
-                        <div class="chart-card">
-                            <h3>آمدورفت کا رجحان (وقت کے ساتھ)</h3>
-                            <canvas id="visitorsOverTimeChart"></canvas>
-                        </div>
-                        <div class="chart-card">
-                            <h3>صوبے کے لحاظ سے تقسیم</h3>
-                            <canvas id="provinceDistributionChart"></canvas>
-                        </div>
-                        <div class="chart-card">
-                            <h3>مقصد کے لحاظ سے تقسیم</h3>
-                            <canvas id="purposeDistributionChart"></canvas>
-                        </div>
-                        <div class="chart-card">
-                            <h3>زائرین کی قسم (فرد/گروپ)</h3>
-                            <canvas id="visitorTypeChart"></canvas>
-                        </div>
-                        <div class="chart-card">
-                            <h3>قیام کی مدت کی تقسیم</h3>
-                            <canvas id="stayDurationChart"></canvas>
-                        </div>
-                        <div class="chart-card">
-                            <h3>ماہانہ آمد کا رجحان</h3>
-                            <canvas id="monthlyArrivalsChart"></canvas>
-                        </div>
-                        <div class="chart-card">
-                            <h3>مختلف مقاصد کا رجحان</h3>
-                            <canvas id="purposeTrendChart"></canvas>
-                        </div>
-                        <div class="chart-card">
-                            <h3>یومیہ آمد کا رجحان</h3>
-                            <canvas id="dailyArrivalsChart"></canvas>
-                        </div>
-                        <div class="chart-card">
-                            <h3>گھنٹہ وار آمد کا رجحان</h3>
-                            <canvas id="hourlyArrivalsChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-                <div class="reports-section" id="analytics-tables">
-                    <h3>تفصیلی تجزیات (جدول)</h3>
-                </div>
-            </div>
-            <div class="reports-section" id="comparative-analysis-section">
-                <h3>موازنہ کا تجزیہ</h3>
-                <div id="comparative-analysis-content"></div>
-            </div>
-            <div class="pagination" id="analytics-pagination"></div>
-        </div>
-        <div class="tab-content" id="settings">
-            <div class="reports-section">
-                <h3>بیک اپ اور بحالی</h3>
-                <div class="export-buttons">
-                    <button class="btn btn-success" onclick="backupData()">مکمل ڈیٹا بیک اپ</button>
-                    <button class="btn btn-warning" onclick="document.getElementById('restore-file').click()">ڈیٹا بحال
+<div class="container">
+<header class="header">
+<button class="dark-toggle" onclick="toggleDarkMode()">🌙 ڈارک موڈ</button>
+<h1>دارالایمان کربوغہ شریف</h1>
+<p>زائرین کا انتظام</p>
+</header>
+<nav class="nav-tabs">
+<button class="nav-tab active" data-tab="dashboard">ڈیش بورڈ</button>
+<button class="nav-tab" data-tab="visitors">زائرین کی فہرست</button>
+<button class="nav-tab" data-tab="add-visitor">نیا زائر</button>
+<button class="nav-tab" data-tab="reports">رپورٹس</button>
+<button class="nav-tab" data-tab="analytics">تجزیات</button>
+<button class="nav-tab" data-tab="settings">سیٹنگز</button>
+</nav>
+<div class="tab-content active" id="dashboard">
+<div class="stats-grid">
+<div class="stat-card">
+<h3 id="total-visitors">0</h3>
+<p>کل زائرین</p>
+</div>
+<div class="stat-card">
+<h3 id="total-attendees">0</h3>
+<p>کل حاضری</p>
+</div>
+<div class="stat-card">
+<h3 id="today-visitors">0</h3>
+<p>آج کے زائرین</p>
+</div>
+<div class="stat-card">
+<h3 id="present-visitors">0</h3>
+<p>موجودہ زائرین</p>
+</div>
+<div class="stat-card">
+<h3 id="present-attendees">0</h3>
+<p>موجودہ حاضری</p>
+</div>
+<div class="stat-card">
+<h3 id="total-groups">0</h3>
+<p>کل گروپس</p>
+</div>
+<div class="stat-card">
+<h3 id="average-stay">0</h3>
+<p>اوسط قیام (دن)</p>
+</div>
+<div class="stat-card">
+<h3 id="monthly-growth">0%</h3>
+<p>ماہانہ اضافہ</p>
+</div>
+</div>
+<div class="reports-section">
+<h3>حالیہ زائرین</h3>
+<div id="recent-visitors"></div>
+<button class="btn" onclick="showTab('visitors')">تمام زائرین دیکھیں</button>
+</div>
+</div>
+<div class="tab-content" id="visitors">
+<div class="search-box">
+<input class="search-input" id="global-search" oninput="globalSearch()" placeholder="نام، فون، پتہ، یا مقصد سے تلاش کریں..." type="text"/>
+<button class="filter-toggle" onclick="toggleAdvancedFilters()">تفصیلی فلٹرز</button>
+</div>
+<div class="filters advanced-filters" id="advanced-filters">
+<div class="filter-grid">
+<div class="form-group">
+<label>تاریخ سے</label>
+<input id="filter-date-from" onchange="filterVisitors()" type="date"/>
+</div>
+<div class="form-group">
+<label>تاریخ تک</label>
+<input id="filter-date-to" onchange="filterVisitors()" type="date"/>
+</div>
+<div class="form-group">
+<label>قسم</label>
+<select id="filter-type" onchange="filterVisitors()">
+<option value="">تمام</option>
+<option value="فرد">فرد</option>
+<option value="گروپ">گروپ</option>
+</select>
+</div>
+<div class="form-group">
+<label>موجودگی</label>
+<select id="filter-status" onchange="filterVisitors()">
+<option value="">تمام</option>
+<option value="present">موجود</option>
+<option value="absent">غیر موجود</option>
+<option value="overstay">حد سے زیادہ قیام</option>
+</select>
+</div>
+<div class="form-group">
+<label>شہر</label>
+<select id="filter-city" onchange="filterVisitors()">
+<option value="">تمام شہر</option>
+</select>
+</div>
+<div class="form-group">
+<label>مقصد</label>
+<select id="filter-purpose" onchange="filterVisitors()">
+<option value="">تمام مقاصد</option>
+</select>
+</div>
+</div>
+<div style="margin-top: 15px;">
+<button class="btn btn-warning" onclick="clearAllFilters()">فلٹرز صاف کریں</button>
+<button class="btn btn-info" onclick="exportFiltered()">فلٹرڈ ڈیٹا ایکسپورٹ</button>
+</div>
+</div>
+<div class="bulk-actions" id="bulk-actions">
+<button class="btn btn-danger" onclick="bulkDelete()">منتخب کردہ حذف کریں</button>
+<button class="btn btn-info" onclick="bulkExport()">منتخب کردہ ایکسپورٹ</button>
+<button class="btn btn-warning" onclick="clearSelection()">انتخاب صاف کریں</button>
+</div>
+<div id="visitors-list"></div>
+<div class="pagination" id="pagination"></div>
+</div>
+<div class="tab-content" id="add-visitor">
+<h3>نیا زائر شامل کریں</h3>
+<form id="visitor-form">
+<div class="form-grid">
+<div class="form-group">
+<label>نام *</label>
+<input id="visitor-name" required="" type="text"/>
+</div>
+<div class="form-group">
+<label>فون نمبر</label>
+<input id="visitor-phone" type="tel"/>
+</div>
+<div class="form-group autocomplete-container">
+<label>پتہ</label>
+<textarea id="visitor-address" oninput="handleAddressAutocomplete(this.value)" rows="3"></textarea>
+<div class="autocomplete-suggestions" id="address-suggestions"></div>
+</div>
+<div class="form-group">
+<label>تاریخ آمد *</label>
+<input id="arrival-date" onchange="updateDepartureDate()" required="" type="date"/>
+</div>
+<div class="form-group">
+<label>آمد کا وقت</label>
+<input id="arrival-time" type="time"/>
+</div>
+<div class="form-group">
+<label>تاریخ روانگی</label>
+<input id="departure-date" onchange="updateStayDuration()" type="date"/>
+</div>
+<div class="form-group">
+<label>قیام کے دن</label>
+<input id="stay-duration" min="0" oninput="updateDepartureDate()" placeholder="مثلاً 5" type="number"/>
+</div>
+<div class="form-group">
+<label>قسم *</label>
+<select id="visitor-type" onchange="toggleGroupCount()" required="">
+<option value="">منتخب کریں</option>
+<option value="فرد">فرد</option>
+<option value="گروپ">گروپ</option>
+</select>
+</div>
+<div class="form-group" id="group-count-section" style="display: none;">
+<label>افراد کی تعداد *</label>
+<input id="group-count" max="1000" min="1" type="number"/>
+</div>
+<div class="form-group">
+<label>مقصد</label>
+<select id="visit-purpose-select" onchange="handlePurposeSelect()">
+<option value="">منتخب کریں یا نیا لکھیں</option>
+<option value="مذہبی تعلیم">مذہبی تعلیم</option>
+<option value="زیارت">زیارت</option>
+<option value="دعا اور تلاوت">دعا اور تلاوت</option>
+<option value="مذہبی اجتماع">مذہبی اجتماع</option>
+<option value="عرس شریف">عرس شریف</option>
+<option value="custom">نیا مقصد</option>
+</select>
+<textarea id="visit-purpose" placeholder="اپنا مقصد لکھیں" rows="2" style="margin-top: 10px; display: none;"></textarea>
+</div>
+<div class="form-group">
+<label>گروپ ٹیگ</label>
+<input id="group-tag" placeholder="اختیاری - گروپ کا نام یا ٹیگ" type="text"/>
+</div>
+<div class="form-group">
+<label>ذمہ دار شخص</label>
+<input id="responsible-person" placeholder="گروپ کے ذمہ دار کا نام" type="text"/>
+</div>
+<div class="form-group">
+<label>خصوصی نوٹس</label>
+<textarea id="special-notes" placeholder="کوئی خصوصی ہدایات یا نوٹس" rows="2"></textarea>
+</div>
+</div>
+<button class="btn" type="submit">زائر شامل کریں</button>
+<button class="btn btn-warning" onclick="resetForm()" type="button">صاف کریں</button>
+<button class="btn btn-info" onclick="quickAddGroup()" type="button">فوری گروپ اندراج</button>
+</form>
+</div>
+<div class="tab-content" id="reports">
+<div class="reports-section">
+<h3>رپورٹ فلٹرز</h3>
+<div class="report-filters">
+<div class="form-group">
+<label>تاریخ سے</label>
+<input id="report-date-from" onchange="generateReports()" type="date"/>
+</div>
+<div class="form-group">
+<label>تاریخ تک</label>
+<input id="report-date-to" onchange="generateReports()" type="date"/>
+</div>
+<div class="form-group">
+<label>رپورٹ کی قسم</label>
+<select id="report-type" onchange="generateReports()">
+<option value="all">تمام ڈیٹا</option>
+<option value="daily-arrivals">یومیہ آمد</option>
+<option value="daily-departures">یومیہ روانگی</option>
+<option value="currently-present">موجودہ حاضری</option>
+<option value="upcoming-activity">آئندہ 7 دن</option>
+<option value="special-needs">خصوصی ضروریات</option>
+<option value="overstay">حد سے زیادہ قیام</option>
+<option value="period-summary">مدت کا خلاصہ</option>
+<option value="purpose-breakdown">مقصد کے لحاظ سے تقسیم</option>
+<option value="geographic-breakdown">جغرافیائی تقسیم</option>
+<option value="custom">حسب ضرورت</option>
+</select>
+</div>
+<div class="form-group">
+<label>گروپ بذریعہ</label>
+<select id="group-by" onchange="generateReports()">
+<option value="none">کوئی گروپنگ نہیں</option>
+<option value="city">شہر کے حساب سے</option>
+<option value="purpose">مقصد کے حساب سے</option>
+<option value="type">قسم کے حساب سے</option>
+<option value="month">ماہ کے حساب سے</option>
+</select>
+</div>
+</div>
+<div class="export-buttons">
+<button class="btn btn-warning" onclick="clearReportFilters()">فلٹرز صاف کریں</button>
+<button class="btn btn-success" onclick="exportToExcel('current_report')">رپورٹ Excel</button>
+<button class="btn btn-info" onclick="generatePDFReport()">PDF رپورٹ</button>
+<button class="btn btn-warning" onclick="printReport()">پرنٹ کریں</button>
+</div>
+</div>
+<div id="reports-container"></div>
+<div class="pagination" id="report-pagination"></div>
+</div>
+<div class="tab-content" id="analytics">
+<div class="stats-grid">
+<div class="stat-card">
+<h3 id="analytics-peak-day">--</h3>
+<p>سب سے زیادہ آنے والا دن</p>
+</div>
+<div class="stat-card">
+<h3 id="analytics-avg-group-size">--</h3>
+<p>اوسط گروپ سائز</p>
+</div>
+<div class="stat-card">
+<h3 id="analytics-return-visitors">--</h3>
+<p>دوبارہ آنے والے</p>
+</div>
+<div class="stat-card">
+<h3 id="analytics-popular-purpose">--</h3>
+<p>مشہور ترین مقصد</p>
+</div>
+</div>
+<div class="filters" style="padding: 20px; background-color: var(--bg-color); border-radius: 12px; margin-bottom: 25px;">
+<div class="filter-grid">
+<div class="form-group">
+<label>تاریخ سے</label>
+<input id="analytics-date-from" onchange="loadAnalytics()" type="date"/>
+</div>
+<div class="form-group">
+<label>تاریخ تک</label>
+<input id="analytics-date-to" onchange="loadAnalytics()" type="date"/>
+</div>
+<div class="form-group">
+<label>زائر کی قسم</label>
+<select id="analytics-type-filter" onchange="loadAnalytics()">
+<option value="all">تمام</option>
+<option value="فرد">فرد</option>
+<option value="گروپ">گروپ</option>
+</select>
+</div>
+<div class="form-group">
+<label>پہلی مدت سے (موازنہ)</label>
+<input id="compare-from1" onchange="loadAnalytics()" type="date"/>
+</div>
+<div class="form-group">
+<label>پہلی مدت تک (موازنہ)</label>
+<input id="compare-to1" onchange="loadAnalytics()" type="date"/>
+</div>
+<div class="form-group">
+<label>دوسری مدت سے (موازنہ)</label>
+<input id="compare-from2" onchange="loadAnalytics()" type="date"/>
+</div>
+<div class="form-group">
+<label>دوسری مدت تک (موازنہ)</label>
+<input id="compare-to2" onchange="loadAnalytics()" type="date"/>
+</div>
+<div class="form-group">
+<label>گروپ ٹیگز (موازنہ)</label>
+<select id="group-tag-compare" multiple="" onchange="loadAnalytics()">
+</select>
+</div>
+<div class="form-group" style="align-items: flex-end;">
+<button class="btn btn-warning" onclick="resetAnalyticsFilters()">فلٹرز صاف کریں</button>
+</div>
+</div>
+</div>
+<div class="reports-section">
+<h3>تجزیات کے چارٹس</h3>
+<div id="analytics-charts">
+<div class="charts-grid">
+<div class="chart-card">
+<h3>آمدورفت کا رجحان (وقت کے ساتھ)</h3>
+<canvas id="visitorsOverTimeChart"></canvas>
+</div>
+<div class="chart-card">
+<h3>صوبے کے لحاظ سے تقسیم</h3>
+<canvas id="provinceDistributionChart"></canvas>
+</div>
+<div class="chart-card">
+<h3>مقصد کے لحاظ سے تقسیم</h3>
+<canvas id="purposeDistributionChart"></canvas>
+</div>
+<div class="chart-card">
+<h3>زائرین کی قسم (فرد/گروپ)</h3>
+<canvas id="visitorTypeChart"></canvas>
+</div>
+<div class="chart-card">
+<h3>قیام کی مدت کی تقسیم</h3>
+<canvas id="stayDurationChart"></canvas>
+</div>
+<div class="chart-card">
+<h3>ماہانہ آمد کا رجحان</h3>
+<canvas id="monthlyArrivalsChart"></canvas>
+</div>
+<div class="chart-card">
+<h3>مختلف مقاصد کا رجحان</h3>
+<canvas id="purposeTrendChart"></canvas>
+</div>
+<div class="chart-card">
+<h3>یومیہ آمد کا رجحان</h3>
+<canvas id="dailyArrivalsChart"></canvas>
+</div>
+<div class="chart-card">
+<h3>گھنٹہ وار آمد کا رجحان</h3>
+<canvas id="hourlyArrivalsChart"></canvas>
+</div>
+</div>
+</div>
+<div class="reports-section" id="analytics-tables">
+<h3>تفصیلی تجزیات (جدول)</h3>
+</div>
+</div>
+<div class="reports-section" id="comparative-analysis-section">
+<h3>موازنہ کا تجزیہ</h3>
+<div id="comparative-analysis-content"></div>
+</div>
+<div class="pagination" id="analytics-pagination"></div>
+</div>
+<div class="tab-content" id="settings">
+<div class="reports-section">
+<h3>بیک اپ اور بحالی</h3>
+<div class="export-buttons">
+<button class="btn btn-success" onclick="backupData()">مکمل ڈیٹا بیک اپ</button>
+<button class="btn btn-warning" onclick="document.getElementById('restore-file').click()">ڈیٹا بحال
                         کریں</button>
-                    <input accept=".json" id="restore-file" onchange="restoreData(event)" style="display: none;"
-                        type="file" />
-                </div>
-            </div>
-            <div class="reports-section">
-                <h3>ڈیٹا صفائی</h3>
-                <div class="export-buttons">
-                    <button class="btn btn-warning" onclick="cleanOldData()">پرانا ڈیٹا صاف کریں</button>
-                    <button class="btn btn-danger" onclick="clearAllData()">تمام ڈیٹا حذف کریں</button>
-                </div>
-            </div>
-            <div class="reports-section">
-                <h3>ڈیٹا کوالٹی</h3>
-                <div class="export-buttons">
-                    <button class="btn btn-info" onclick="showIncompleteRecords()">نامکمل ریکارڈز</button>
-                    <button class="btn btn-info" onclick="showPotentialDuplicates()">ممکنہ نقلیں</button>
-                </div>
-                <div id="data-quality-results" style="margin-top: 20px;"></div>
-            </div>
-            <div class="reports-section">
-                <h3>سیٹنگز</h3>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label>خودکار بیک اپ</label>
-                        <select id="auto-backup">
-                            <option value="never">کبھی نہیں</option>
-                            <option value="daily">روزانہ</option>
-                            <option value="weekly">ہفتہ وار</option>
-                            <option value="monthly">ماہانہ</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>صفحہ میں ریکارڈز (فہرست)</label>
-                        <select id="records-per-page" onchange="updateRecordsPerPage()">
-                            <option value="10">10</option>
-                            <option selected="" value="25">25</option>
-                            <option value="50">50</option>
-                            <option value="100">100</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>رپورٹس میں ریکارڈز فی صفحہ</label>
-                        <select id="reports-records-per-page" onchange="updateReportsRecordsPerPage()">
-                            <option value="10">10</option>
-                            <option selected="" value="25">25</option>
-                            <option value="50">50</option>
-                            <option value="100">100</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>تجزیات میں ریکارڈز فی صفحہ</label>
-                        <select id="analytics-records-per-page" onchange="updateAnalyticsRecordsPerPage()">
-                            <option value="10">10</option>
-                            <option selected="" value="25">25</option>
-                            <option value="50">50</option>
-                            <option value="100">100</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="modal" id="edit-modal" style="display: none;">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>زائر میں تبدیلی</h3>
-                <button class="close-modal" onclick="closeEditModal()">×</button>
-            </div>
-            <form id="edit-visitor-form">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label>نام *</label>
-                        <input id="edit-visitor-name" required="" type="text" />
-                    </div>
-                    <div class="form-group">
-                        <label>فون نمبر</label>
-                        <input id="edit-visitor-phone" type="tel" />
-                    </div>
-                    <div class="form-group autocomplete-container">
-                        <label>پتہ</label>
-                        <textarea id="edit-visitor-address" oninput="handleAddressAutocomplete(this.value, 'edit')"
-                            rows="3"></textarea>
-                        <div class="autocomplete-suggestions" id="edit-address-suggestions"></div>
-                    </div>
-                    <div class="form-group">
-                        <label>تاریخ آمد *</label>
-                        <input id="edit-arrival-date" onchange="updateDepartureDate('edit')" required="" type="date" />
-                    </div>
-                    <div class="form-group">
-                        <label>آمد کا وقت</label>
-                        <input id="edit-arrival-time" type="time" />
-                    </div>
-                    <div class="form-group">
-                        <label>تاریخ روانگی</label>
-                        <input id="edit-departure-date" onchange="updateStayDuration('edit')" type="date" />
-                    </div>
-                    <div class="form-group">
-                        <label>قیام کے دن</label>
-                        <input id="edit-stay-duration" min="0" oninput="updateDepartureDate('edit')"
-                            placeholder="مثلاً 5" type="number" />
-                    </div>
-                    <div class="form-group">
-                        <label>قسم *</label>
-                        <select id="edit-visitor-type" onchange="toggleEditGroupCount()" required="">
-                            <option value="فرد">فرد</option>
-                            <option value="گروپ">گروپ</option>
-                        </select>
-                    </div>
-                    <div class="form-group" id="edit-group-count-section">
-                        <label>افراد کی تعداد</label>
-                        <input id="edit-group-count" min="1" type="number" />
-                    </div>
-                    <div class="form-group">
-                        <label>مقصد</label>
-                        <textarea id="edit-visit-purpose" rows="2"></textarea>
-                    </div>
-                    <div class="form-group">
-                        <label>گروپ ٹیگ</label>
-                        <input id="edit-group-tag" type="text" />
-                    </div>
-                    <div class="form-group">
-                        <label>ذمہ دار شخص</label>
-                        <input id="edit-responsible-person" type="text" />
-                    </div>
-                    <div class="form-group">
-                        <label>خصوصی نوٹس</label>
-                        <textarea id="edit-special-notes" rows="2"></textarea>
-                    </div>
-                </div>
-                <button class="btn" type="submit">تبدیلی محفوظ کریں</button>
-                <button class="btn btn-warning" onclick="closeEditModal()" type="button">منسوخ</button>
-            </form>
-        </div>
-    </div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-    <script>
+<input accept=".json" id="restore-file" onchange="restoreData(event)" style="display: none;" type="file"/>
+</div>
+</div>
+<div class="reports-section">
+<h3>ڈیٹا صفائی</h3>
+<div class="export-buttons">
+<button class="btn btn-warning" onclick="cleanOldData()">پرانا ڈیٹا صاف کریں</button>
+<button class="btn btn-danger" onclick="clearAllData()">تمام ڈیٹا حذف کریں</button>
+</div>
+</div>
+<div class="reports-section">
+<h3>ڈیٹا کوالٹی</h3>
+<div class="export-buttons">
+<button class="btn btn-info" onclick="showIncompleteRecords()">نامکمل ریکارڈز</button>
+<button class="btn btn-info" onclick="showPotentialDuplicates()">ممکنہ نقلیں</button>
+</div>
+<div id="data-quality-results" style="margin-top: 20px;"></div>
+</div>
+<div class="reports-section">
+<h3>سیٹنگز</h3>
+<div class="form-grid">
+<div class="form-group">
+<label>خودکار بیک اپ</label>
+<select id="auto-backup">
+<option value="never">کبھی نہیں</option>
+<option value="daily">روزانہ</option>
+<option value="weekly">ہفتہ وار</option>
+<option value="monthly">ماہانہ</option>
+</select>
+</div>
+<div class="form-group">
+<label>صفحہ میں ریکارڈز (فہرست)</label>
+<select id="records-per-page" onchange="updateRecordsPerPage()">
+<option value="10">10</option>
+<option selected="" value="25">25</option>
+<option value="50">50</option>
+<option value="100">100</option>
+</select>
+</div>
+<div class="form-group">
+<label>رپورٹس میں ریکارڈز فی صفحہ</label>
+<select id="reports-records-per-page" onchange="updateReportsRecordsPerPage()">
+<option value="10">10</option>
+<option selected="" value="25">25</option>
+<option value="50">50</option>
+<option value="100">100</option>
+</select>
+</div>
+<div class="form-group">
+<label>تجزیات میں ریکارڈز فی صفحہ</label>
+<select id="analytics-records-per-page" onchange="updateAnalyticsRecordsPerPage()">
+<option value="10">10</option>
+<option selected="" value="25">25</option>
+<option value="50">50</option>
+<option value="100">100</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="modal" id="edit-modal" style="display: none;">
+<div class="modal-content">
+<div class="modal-header">
+<h3>زائر میں تبدیلی</h3>
+<button class="close-modal" onclick="closeEditModal()">×</button>
+</div>
+<form id="edit-visitor-form">
+<div class="form-grid">
+<div class="form-group">
+<label>نام *</label>
+<input id="edit-visitor-name" required="" type="text"/>
+</div>
+<div class="form-group">
+<label>فون نمبر</label>
+<input id="edit-visitor-phone" type="tel"/>
+</div>
+<div class="form-group autocomplete-container">
+<label>پتہ</label>
+<textarea id="edit-visitor-address" oninput="handleAddressAutocomplete(this.value, 'edit')" rows="3"></textarea>
+<div class="autocomplete-suggestions" id="edit-address-suggestions"></div>
+</div>
+<div class="form-group">
+<label>تاریخ آمد *</label>
+<input id="edit-arrival-date" onchange="updateDepartureDate('edit')" required="" type="date"/>
+</div>
+<div class="form-group">
+<label>آمد کا وقت</label>
+<input id="edit-arrival-time" type="time"/>
+</div>
+<div class="form-group">
+<label>تاریخ روانگی</label>
+<input id="edit-departure-date" onchange="updateStayDuration('edit')" type="date"/>
+</div>
+<div class="form-group">
+<label>قیام کے دن</label>
+<input id="edit-stay-duration" min="0" oninput="updateDepartureDate('edit')" placeholder="مثلاً 5" type="number"/>
+</div>
+<div class="form-group">
+<label>قسم *</label>
+<select id="edit-visitor-type" onchange="toggleEditGroupCount()" required="">
+<option value="فرد">فرد</option>
+<option value="گروپ">گروپ</option>
+</select>
+</div>
+<div class="form-group" id="edit-group-count-section">
+<label>افراد کی تعداد</label>
+<input id="edit-group-count" min="1" type="number"/>
+</div>
+<div class="form-group">
+<label>مقصد</label>
+<textarea id="edit-visit-purpose" rows="2"></textarea>
+</div>
+<div class="form-group">
+<label>گروپ ٹیگ</label>
+<input id="edit-group-tag" type="text"/>
+</div>
+<div class="form-group">
+<label>ذمہ دار شخص</label>
+<input id="edit-responsible-person" type="text"/>
+</div>
+<div class="form-group">
+<label>خصوصی نوٹس</label>
+<textarea id="edit-special-notes" rows="2"></textarea>
+</div>
+</div>
+<button class="btn" type="submit">تبدیلی محفوظ کریں</button>
+<button class="btn btn-warning" onclick="closeEditModal()" type="button">منسوخ</button>
+</form>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
         let db;
         let analyticsCharts = {};
         let currentEditId = null;
@@ -3593,24 +3583,6 @@
         document.getElementById('auto-backup').addEventListener('change', scheduleAutoBackup);
         initDB();
     </script>
-    <script type="module">
-        import { Workbox } from 'https://storage.googleapis.com/workbox-cdn/releases/7.0.0/workbox-window.prod.mjs';
 
-        const swUrl = './sw.js';
-        const wb = new Workbox(swUrl);
-
-        wb.addEventListener('waiting', () => {
-            console.log('A new service worker is waiting to activate.');
-            wb.messageSW({ type: 'SKIP_WAITING' });
-        });
-
-        wb.addEventListener('controlling', () => {
-            console.log('The new service worker is now in control. Reloading page for updates...');
-            window.location.reload();
-        });
-
-        wb.register();
-    </script>
-</body>
-
+<script src="./pwa-register.js" type="module"></script></body>
 </html>
